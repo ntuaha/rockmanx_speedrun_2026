@@ -33,7 +33,7 @@
 | `scripts/` | 算出後續按鍵、BizHawk 驗證、影片和網站產生器 |
 | `hardware/` | Arduino Uno 當兩支手把：韌體、電腦端程式、接線、採購表。**只在模擬環境測過** |
 
-`emu/` 和多數腳本需要自己的卡帶檔和 BizHawk，還需要一份從 BizHawk 匯出的關卡起始記憶體（`scripts/dumpat.lua`）。因為裡面有遊戲資料，所以沒有放進來。這些工具主要供閱讀，沒有在別的電腦試過。
+`emu/` 和多數腳本需要自己的卡帶檔和 BizHawk，還需要一份從 BizHawk 匯出的關卡起始記憶體（`scripts/dumpat.lua`）。因為裡面有遊戲資料，所以沒有放進來。這些工具主要供閱讀，沒有在別的電腦試過。`scripts/build_site.py` 需要 Python 3.12 以上。
 
 ## 出處
 - 前 9,600 幀的按鍵：[TASVideos #9806](https://tasvideos.org/9806S)，EZGames69 和 warmCabin。

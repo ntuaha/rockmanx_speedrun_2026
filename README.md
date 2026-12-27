@@ -33,7 +33,7 @@ Longer explanation: [One frame, one life](https://ntuaha.github.io/rockmanx_spee
 | `scripts/` | Computes the later inputs, checks them in BizHawk, builds the videos and the site |
 | `hardware/` | An Arduino Uno acting as two controllers: firmware, PC tools, wiring, parts list (in Chinese). **Tested in simulation only** |
 
-Code comments are in Chinese. `emu/` and most scripts need your own ROM, BizHawk, and a memory dump of the stage start made with `scripts/dumpat.lua`. The dump contains game data, so it is not included. The tools are mainly here to be read and have not been tried on another computer.
+Code comments are in Chinese. `emu/` and most scripts need your own ROM, BizHawk, and a memory dump of the stage start made with `scripts/dumpat.lua`. The dump contains game data, so it is not included. The tools are mainly here to be read and have not been tried on another computer. `scripts/build_site.py` needs Python 3.12 or newer.
 
 ## Credits
 - Inputs of the first 9,600 frames: [TASVideos #9806](https://tasvideos.org/9806S) by EZGames69 and warmCabin.
