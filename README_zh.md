@@ -25,11 +25,23 @@
 
 更完整的講解：[遊戲的一幀與一生](https://ntuaha.github.io/rockmanx_speedrun_2026/zh/loop/)。
 
+## 除了破關
+同一個漏洞可以執行任何程式。`runs/` 裡另有三個按鍵檔，都從開機開始，在 BizHawk 重播過：
+
+| 按鍵檔 | 做什麼 | 程式 |
+|---|---|---|
+| `demo_gear.bk2` | 全裝備、波動拳，回選關畫面繼續玩 | `demos/gear.py`，150 byte |
+| `demo_mod.bk2` | 遊戲照常進行，但 X 會飛、不扣血、一直變色 | `demos/mod.py`，477 byte |
+| `demo_snake.bk2` | 在主機上跑自己寫的貪食蛇 | `demos/snake.py`，1,284 byte |
+
+先由 9 byte 的載入器送進 `demos/loader2.py`（127 byte），之後每幀從兩支手把收 3 byte。
+
 ## 內容
 | 資料夾 | 內容 |
 |---|---|
 | `runs/` | 按鍵檔 |
 | `emu/` | 自己寫的超任核心 `snes.h`（只求快、只支援這個遊戲用到的部分）、找路線的 `beam4.c`、量測工具 |
+| `demos/` | 三個示範的程式、第二段載入器、操作腳本 |
 | `scripts/` | 算出後續按鍵、BizHawk 驗證、影片和網站產生器 |
 | `hardware/` | Arduino Uno 當兩支手把：韌體、電腦端程式、接線、採購表。**只在模擬環境測過** |
 

@@ -1,0 +1,7 @@
+hold("",130); for _,k in ipairs{"Up","Up","Up","Left"} do hold(k,3); hold("",18) end; hold("",40); shot("n10")
+hold("Y",4); log(state())
+for i=1,700 do hold("",2); if rd(0xd2)==4 and rd(0xd3)==4 then break end end log(state()); hold("",60); shot("n11")
+hold("Start",4); hold("",90); shot("n12"); hold("Down",3) hold("",20) hold("Down",3) hold("",20) shot("n13") hold("Up",3) hold("",20) hold("Up",3) hold("",20) hold("Start",4); hold("",60); log("選單後",state()); shot("n14")
+hold("Y",150); shot("n15"); hold("",1); for i=1,4 do hold("",6); shot("n"..(15+i)) end hold("",30)
+log("波動拳前",state()); hold("Down",4); hold("Down Right",4); hold("Right",3); hold("Right Y",3); for i=1,6 do hold("",6); shot("n"..(19+i)) end log(state()); hold("",50)
+for i=1,24 do local x=rw(0xbad); hold("Right A",32); hold("Right",3); if rw(0xbad)-x<25 then hold("Right B",24); hold("Right",12) end end log(state())

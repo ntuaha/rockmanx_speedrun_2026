@@ -25,11 +25,23 @@ Two controllers write a program into the Japanese version of Rockman X and call 
 
 Longer explanation: [One frame, one life](https://ntuaha.github.io/rockmanx_speedrun_2026/loop/).
 
+## Beyond the ending
+The same bug can run any code. `runs/` holds three more input files, all from power-on and replayed in BizHawk:
+
+| Input file | What it does | Code |
+|---|---|---|
+| `demo_gear.bk2` | Full equipment and the Hadouken, then back to stage select for normal play | `demos/gear.py`, 150 bytes |
+| `demo_mod.bk2` | The game carries on, but X can fly, takes no damage and keeps changing colour | `demos/mod.py`, 477 bytes |
+| `demo_snake.bk2` | Runs our own Snake game on the console | `demos/snake.py`, 1,284 bytes |
+
+The 9-byte loader first brings in `demos/loader2.py` (127 bytes), which then takes 3 bytes per frame from both pads.
+
 ## What is here
 | Folder | Contents |
 |---|---|
 | `runs/` | Input files |
 | `emu/` | Our own fast SNES core `snes.h` (only what this game needs), the route search `beam4.c`, and measuring tools |
+| `demos/` | The three demo programs, the second loader, and the play scripts |
 | `scripts/` | Computes the later inputs, checks them in BizHawk, builds the videos and the site |
 | `hardware/` | An Arduino Uno acting as two controllers: firmware, PC tools, wiring, parts list (in Chinese). **Tested in simulation only** |
 
