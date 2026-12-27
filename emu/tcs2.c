@@ -1,0 +1,9 @@
+#include "snes.h"
+/* tcs2 ROM 起點 按鍵檔 命中檔 輸出按鍵檔 : 對每個命中，之後送 n 幀 AFF0/FE80、AEF0/FC80、02F0/1B?? 再停住 40 幀 */
+static int fr1(S *s, u16 a, u16 b) { frame(s, a, b); int d = s->dead; s->dead = 0; return d; }
+int main(int c, char **v) { loadrom(v[1]); static S s, B, H, t; import(&s, v[2]); FILE *f = fopen(v[3], "r"), *g = fopen(v[4], "r"); unsigned p, p2, a0, b0, a, b; char l[400]; static char pre[8000][12]; int np = 0;
+  while (fgets(l, 99, f)) { p2 = 0; sscanf(l, "%x %x", &p, &p2); B = s; frame(&s, p, p2); if (s.ramexec) break; sprintf(pre[np++], "%04X %04X", p, p2); } int cnt = 0;
+  while (fgets(l, 400, g)) { if (!strstr(l, "n3 PC") || !strstr(l, "S00AC")) continue; sscanf(l, "%x %x | %x %x", &a0, &b0, &a, &b); if (getenv("PREF")) { unsigned pa, pb; sscanf(getenv("PREF"), "%x %x", &pa, &pb); if (a != pa || b != pb) continue; } s = B; fr1(&s, a0, b0); int r = 0; for (; r < 30; r++) { if (s.S == 0xac) break; fr1(&s, 0, 0); } fr1(&s, a, b);
+    int done = 0; for (int n = 1; n < 8 && !done; n++) for (int k = 0; k < 4 && !done; k++) { static const u8 D0[] = {0xc0, 0xe0, 0xa0, 0x10}; t = s; for (int i = 0; i < n; i++) fr1(&t, 0xaff0, 0xfe80); if (t.S != 0xac || t.PC != 0xaf || t.PB) continue; fr1(&t, 0xaef0, 0xfc80); fr1(&t, 0x02f0, 0x1b00 | D0[k]); int i, ok = 1; for (i = 0; i < 40 && ok; i++) { fr1(&t, 0, 0xfe80); if (t.PB || t.PC < 0xa7 || t.PC > 0xb2 || t.S != 0x2f0) ok = 0; }
+      if (ok) { done = 1; printf("%04X %04X r%d %04X %04X n%d k%d 成功 PC %04X S%04X P%02X 4200=%02X\n", a0, b0, r, a, b, n, k, t.PC, t.S, t.P, t.r42[0]); if (!cnt++) { f = fopen(v[5], "w"); for (int j = 0; j < np; j++) fprintf(f, "%s\n", pre[j]); fprintf(f, "%04X %04X\n", a0, b0); for (int j = 0; j < r; j++) fprintf(f, "0000 0000\n"); fprintf(f, "%04X %04X\n", a, b); for (int j = 0; j < n; j++) fputs("AFF0 FE80\n", f); fprintf(f, "AEF0 FC80\n02F0 1B%02X\n0000 FE80\n0000 FE80\n0000 FE80\n", D0[k]); fclose(f); } } } }
+  printf("共 %d\n", cnt); }

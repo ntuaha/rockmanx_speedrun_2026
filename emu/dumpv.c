@@ -1,0 +1,4 @@
+/* dumpv.c : 每幀輸出影片要用的狀態 : ROM 起點 按鍵 輸出.bin ; 每筆 = $00A0-$00BF, $0200-$027F, S, PC(3), x, y, hp, D1-4, 溢位寫到哪 */
+#include "snes.h"
+int main(int c, char **v) { loadrom(v[1]); static S s; import(&s, v[2]); FILE *f = fopen(v[3], "r"), *g = fopen(v[4], "wb"); unsigned p, p2; char l[99]; int i = 0;
+  while (fgets(l, 99, f)) { p2 = 0; sscanf(l, "%x %x", &p, &p2); frame(&s, p, p2); i++; u8 r[192] = {0}; memcpy(r, s.w + 0xa0, 32); memcpy(r + 32, s.w + 0x200, 128); r[160] = s.S; r[161] = s.S >> 8; r[162] = s.PC; r[163] = s.PC >> 8; r[164] = s.PB; memcpy(r + 165, s.w + 0xbad, 2); memcpy(r + 167, s.w + 0xbb0, 2); r[169] = s.w[0xbcf]; memcpy(r + 170, s.w + 0xd1, 4); int e = 0; while (e < 0x1000 && s.w[e] == 0xff) e++; r[174] = e; r[175] = e >> 8; r[176] = p; r[177] = p >> 8; r[178] = p2; r[179] = p2 >> 8; fwrite(r, 1, 192, g); } printf("%d\n", i); }

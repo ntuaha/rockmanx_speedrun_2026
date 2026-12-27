@@ -1,0 +1,9 @@
+rom/
+tmp/
+video/
+site/
+__pycache__/
+*.sfc
+*.smc
+*.elf
+*.mkv

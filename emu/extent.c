@@ -1,0 +1,3 @@
+#include "snes.h"
+/* extent ROM 起點 按鍵檔 幀 : 第「幀」幀執行前後，低 8 KB 中變成 FF 的範圍 */
+int main(int c, char **v) { loadrom(v[1]); static S s; static u8 o[0x2000]; import(&s, v[2]); FILE *f = fopen(v[3], "r"); unsigned p, q; char l[99]; int i = 0, F = atoi(v[4]); while (fgets(l, 99, f)) { q = 0; sscanf(l, "%x %x", &p, &q); if (i == F) memcpy(o, s.w, 0x2000); frame(&s, p, q); if (++i > F + 1) break; if (i == F + 1) { int hi = -1, n = 0, brk = 0; for (int k = 0; k < 0x2000; k++) if (s.w[k] == 0xff && o[k] != 0xff) hi = k, n++; int t = hi; while (t > 0 && s.w[t] == 0xff) t--; printf("最高 %04X 新變 FF %d 格，最後連續段從 %04X 起\n", hi, n, t + 1); for (int k = 0; k < hi; k++) if (s.w[k] != 0xff) brk++; printf("中間不是 FF 的 %d 格\n", brk); } } }
