@@ -4,6 +4,7 @@
 ![紅白機 9 針](wiring_fc9.svg)
 ![紅白機 15 針](wiring_fc15.svg)
 ![小天才 15 針](wiring_mg.svg)
+![小天才麵包板](breadboard_mg_zh.svg)
 
 - NES 形式 7 孔：剪開延長線，照線的功能接，Uno 端和超任完全相同。
 - 針腳出處：[超任](https://snes.nesdev.org/wiki/Controller_connector)、[紅白機手把](https://www.nesdev.org/wiki/Controller_port_pinout)、[擴充孔](https://www.nesdev.org/wiki/Expansion_port)。9 針的針號是我看圖推的，**一定要量**。
